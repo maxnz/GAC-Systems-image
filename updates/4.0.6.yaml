@@ -11,7 +11,7 @@
   become: yes
   nmcli:
     conn_name: Wired-Cluster
-    state: up
+    state: present
     type: ethernet
     ifname: eth1
     method4: auto
