@@ -1,0 +1,15 @@
+- name: Configure cluster interface defaults
+  become: yes
+  copy:
+    src: files/4.0.6/Wired-Cluster.nmconnection
+    dest: /etc/NetworkManager/system-connections/Wired-Cluster.nmconnection
+    owner: root
+    group: root
+    mode: 600
+
+# Version Update
+
+- name: Update version
+  import_tasks: ../update_version.yaml
+  vars:
+    version: '4.0.6'
