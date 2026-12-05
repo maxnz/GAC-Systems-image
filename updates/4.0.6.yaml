@@ -1,11 +1,21 @@
-- name: Configure cluster interface defaults
+# - name: Configure cluster interface defaults
+#   become: yes
+#   copy:
+#     src: files/4.0.6/Wired-Cluster.nmconnection
+#     dest: /etc/NetworkManager/system-connections/Wired-Cluster.nmconnection
+#     owner: root
+#     group: root
+#     mode: 0600
+
+- name: Configure cluster interface
   become: yes
-  copy:
-    src: files/4.0.6/Wired-Cluster.nmconnection
-    dest: /etc/NetworkManager/system-connections/Wired-Cluster.nmconnection
-    owner: root
-    group: root
-    mode: 0600
+  nmcli:
+    conn_name: Wired-Cluster
+    state: up
+    type: ethernet
+    ifname: eth1
+    method4: auto
+    method6: disabled
 
 - name: Fix s1-cluster .ssh mode
   become: yes
