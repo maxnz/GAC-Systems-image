@@ -3,7 +3,7 @@
   file:
     path: /s1-cluster/.ssh
     state: directory
-    mode: 700
+    mode: 0700
     owner: s1-cluster
     group: s1-cluster
 
@@ -14,7 +14,7 @@
     create: yes
     owner: s1-cluster
     group: s1-cluster
-    mode: 644
+    mode: 0644
     marker: "# {mark} ANSIBLE MANAGED BLOCK CONFIG FILE"
     block: |
       Host 172.27.1.*
@@ -32,7 +32,7 @@
     dest: /s1-cluster/.ssh/authorized_keys
     owner: s1-cluster
     group: s1-cluster
-    mode: 600
+    mode: 0600
 
 - name: Configure s1-cluster SSH pi_cluster_id_rsa
   become: yes
@@ -41,7 +41,7 @@
     dest: /s1-cluster/.ssh/pi_cluster_id_rsa
     owner: s1-cluster
     group: s1-cluster
-    mode: 600
+    mode: 0600
 
 - name: Configure s1-cluster SSH pi_cluster_id_rsa.pub
   become: yes
@@ -50,7 +50,7 @@
     dest: /s1-cluster/.ssh/pi_cluster_id_rsa.pub
     owner: s1-cluster
     group: s1-cluster
-    mode: 644
+    mode: 0644
 
 # Version Update
 

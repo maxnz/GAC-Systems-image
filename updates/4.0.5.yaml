@@ -20,7 +20,7 @@
     dest: /etc/auto.cluster
     owner: root
     group: root
-    mode: 644
+    mode: 0644
 
 - name: Overwrite auto.master autofs config
   become: yes
@@ -29,7 +29,7 @@
     dest: /etc/auto.master
     owner: root
     group: root
-    mode: 644
+    mode: 0644
 
 
 
