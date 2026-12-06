@@ -1,3 +1,25 @@
+- name: Remove CSinParallel code from s1-cluster user
+  become: yes
+  file:
+    state: absent
+    path: /s1-cluster/CSinParallel
+
+- name: Add new CSinParallel to s1-cluster user
+  become: yes
+  git:
+    repo: https://github.com/csinparallel/CSinParallel.git
+    dest: /s1-cluster/CSinParallel
+    clone: yes
+    accept_newhostkey: yes
+
+- name: Change CSinParallel permissions
+  become: yes
+  file:
+    path: /s1-cluster/CSinParallel
+    owner: s1-cluster
+    group: s1-cluster
+    recurse: true
+
 - name: Install openmpi
   become: yes
   apt:
@@ -10,9 +32,9 @@
   copy:
     src: files/4.0.7/mpirun-auto-cluster.bash
     dest: /usr/GACSystems/mpirun-auto-cluster.bash
-    owner: root
-    group: root
-    mode: 0777
+    owner: ss1-cluster
+    group: s1-cluster
+    mode: 0755
     
 - name: Redirect mpirun symlink
   become: yes
@@ -22,6 +44,41 @@
     path: /usr/bin/mpirun
     mode: 0777
 
+
+- name: Add head-node.bash
+  become: yes
+  copy:
+    src: files/4.0.7/head-node.bash
+    dest: /usr/GACSystems/head-node.bash
+    owner: root
+    group: root
+    mode: 0744
+
+- name: Install head-node
+  become: yes
+  file:
+    state: link
+    src: /usr/GACSystems/head-node.bash
+    path: /usr/bin/head-node
+    mode: 0777
+
+
+- name: Add worker-node.bash
+  become: yes
+  copy:
+    src: files/4.0.7/worker-node.bash
+    dest: /usr/GACSystems/worker-node.bash
+    owner: root
+    group: root
+    mode: 0744
+
+- name: Install worker-node
+  become: yes
+  file:
+    state: link
+    src: /usr/GACSystems/worker-node.bash
+    path: /usr/bin/worker-node
+    mode: 0777
 
 # Version Update
 
