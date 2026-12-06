@@ -89,6 +89,8 @@
   become: yes
   hostname:
     name: "{{ pi_owner.stdout }}-pi"
+  when:
+    - pi_owner.stdout | length > 0
 
 - name: Set new hostname
   become: yes
@@ -96,6 +98,8 @@
     path: /etc/hosts
     regexp: raspberrypi
     replace: "{{ pi_owner.stdout }}-pi"
+  when:
+    - pi_owner.stdout | length > 0
 
 - name: Update gac-systems-image
   import_tasks: ../update_gac-systems-image.yaml
