@@ -85,20 +85,17 @@
   shell: cat /etc/owner
   register: pi_owner
 
-- debug:
-    msg: "{{ pi_owner.stdout }}"
-
 - name: Set new hostname
   become: yes
   hostname:
-    name: "{{ pi_owner }}-pi"
+    name: "{{ pi_owner.stdout }}-pi"
 
 - name: Set new hostname
   become: yes
   replace:
     path: /etc/hosts
     regexp: raspberrypi
-    replace: "{{ pi_owner }}-pi"
+    replace: "{{ pi_owner.stdout }}-pi"
 
 - name: Update gac-systems-image
   import_tasks: ../update_gac-systems-image.yaml
