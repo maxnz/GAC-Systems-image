@@ -85,7 +85,8 @@
   shell: cat /etc/owner
   register: pi_owner
 
-- debug: "{{ pi_owner }}"
+- debug:
+    msg: "{{ pi_owner }}"
 
 - name: Set new hostname
   become: yes
