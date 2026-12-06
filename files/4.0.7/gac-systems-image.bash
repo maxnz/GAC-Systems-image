@@ -154,7 +154,7 @@ change_owner() {
     echo $username > /etc/owner
 
     HOSTNAME=$(hostname)
-    NEW_HOSTNAME="{$username}-pi"
+    NEW_HOSTNAME="${username}-pi"
 
     hostnamectl set-hostname $NEW_HOSTNAME
 
