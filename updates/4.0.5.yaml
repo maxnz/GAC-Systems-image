@@ -5,6 +5,8 @@
       - autofs
       - fping
       - nfs-kernel-server
+      - openmpi-bin
+      - libopenmpi-dev
 
 - name: Move s1-cluster home directory
   become: yes
