@@ -32,6 +32,12 @@
     group: root
     mode: 0644
 
+- name: Restart autofs service
+  become: yes
+  systemd_service:
+    name: autofs
+    state: restarted
+
 
 
 # Version Update

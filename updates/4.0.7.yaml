@@ -80,6 +80,28 @@
     path: /usr/bin/worker-node
     mode: 0777
 
+- name: Get owner
+  become: yes
+  shell: cat /etc/owner
+  register: pi_owner
+
+- name: Set new hostname
+  become: yes
+  hostname:
+    name: "{{ pi_owner }}-pi"
+
+- name: Set new hostname
+  become: yes
+  replace:
+    path: /etc/hosts
+    regexp: raspberrypi
+    replace: "{{ pi_owner }}-pi"
+
+- name: Update gac-systems-image
+  import_tasks: ../update_gac-systems-image.yaml
+  vars:
+    version: '4.0.7'
+
 # Version Update
 
 - name: Update version
