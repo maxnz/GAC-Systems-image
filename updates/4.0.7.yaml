@@ -1,3 +1,10 @@
+- name: Install openmpi
+  become: yes
+  apt:
+    name:
+      - openmpi-bin
+      - libopenmpi-dev
+
 - name: Install mpirun-auto-cluster.bash
   become: yes
   copy:
