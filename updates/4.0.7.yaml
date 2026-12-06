@@ -83,7 +83,8 @@
 - name: Get owner
   become: yes
   shell: cat /etc/owner
-  register: pi_owner
+  register:
+    pi_owner: _task.stdout
 
 - debug:
     msg: "{{ pi_owner }}"
