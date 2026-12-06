@@ -83,11 +83,10 @@
 - name: Get owner
   become: yes
   shell: cat /etc/owner
-  register:
-    pi_owner: _task.result.stdout
+  register: pi_owner
 
 - debug:
-    msg: "{{ pi_owner }}"
+    msg: "{{ pi_owner.result.stdout }}"
 
 - name: Set new hostname
   become: yes
