@@ -83,6 +83,7 @@
 - name: Get owner
   become: yes
   shell: cat /etc/owner
+  ignore_errors: true
   register: pi_owner
 
 - name: Set new hostname
