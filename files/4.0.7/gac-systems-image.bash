@@ -153,6 +153,13 @@ change_owner() {
 
     echo $username > /etc/owner
 
+    HOSTNAME=$(hostname)
+    NEW_HOSTNAME="{$username}-pi"
+
+    hostnamectl set-hostname $NEW_HOSTNAME
+
+    sed -i "s/$HOSTNAME/$NEW_HOSTNAME/g" /etc/hosts
+
     echo "Owner has been set to $username"
 }
 
