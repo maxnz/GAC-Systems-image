@@ -32,7 +32,7 @@
   copy:
     src: files/4.0.7/mpirun-auto-cluster.bash
     dest: /usr/GACSystems/mpirun-auto-cluster.bash
-    owner: ss1-cluster
+    owner: s1-cluster
     group: s1-cluster
     mode: 0755
     
