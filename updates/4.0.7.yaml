@@ -86,7 +86,7 @@
   register: pi_owner
 
 - debug:
-    msg: "{{ pi_owner.result.stdout }}"
+    msg: "{{ pi_owner.stdout }}"
 
 - name: Set new hostname
   become: yes
