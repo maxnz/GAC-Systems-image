@@ -1,0 +1,1 @@
+/home/s1-cluster    -fstype=nfs     172.27.1.2:/s1-cluster

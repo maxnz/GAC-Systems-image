@@ -1,0 +1,48 @@
+- name: Install autofs and other necessary tools
+  become: yes
+  apt:
+    name:
+      - autofs
+      - fping
+      - nfs-kernel-server
+    update_cache: true
+
+- name: Move s1-cluster home directory
+  become: yes
+  user:
+    name: s1-cluster
+    home: /home/s1-cluster
+    create_home: yes
+
+- name: Copy auto.cluster autofs config
+  become: yes
+  copy:
+    src: files/4.0.5/auto.cluster
+    dest: /etc/auto.cluster
+    owner: root
+    group: root
+    mode: 0644
+
+- name: Overwrite auto.master autofs config
+  become: yes
+  copy:
+    src: files/4.0.5/auto.master
+    dest: /etc/auto.master
+    owner: root
+    group: root
+    mode: 0644
+
+- name: Restart autofs service
+  become: yes
+  systemd_service:
+    name: autofs
+    state: restarted
+
+
+
+# Version Update
+
+- name: Update version
+  import_tasks: ../update_version.yaml
+  vars:
+    version: '4.0.5'

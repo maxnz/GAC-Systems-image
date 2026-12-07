@@ -1,0 +1,46 @@
+- name: Configure cluster interface
+  become: yes
+  nmcli:
+    conn_name: Wired-Cluster
+    state: present
+    type: ethernet
+    ifname: eth1
+    method4: auto
+    method6: disabled
+
+- name: Fix s1-cluster .ssh mode
+  become: yes
+  file:
+    path: /s1-cluster/.ssh
+    mode: 0700
+
+- name: Fix s1-cluster .ssh/config mode
+  become: yes
+  file:
+    path: /s1-cluster/.ssh/config
+    mode: 0644
+
+- name: Fix s1-cluster .ssh/authorized_keys mode
+  become: yes
+  file:
+    path: /s1-cluster/.ssh/authorized_keys
+    mode: 0600
+
+- name: Fix s1-cluster .ssh/pi_cluster_id_rsa mode
+  become: yes
+  file:
+    path: /s1-cluster/.ssh/pi_cluster_id_rsa
+    mode: 0600
+
+- name: Fix s1-cluster .ssh/pi_cluster_id_rsa.pub mode
+  become: yes
+  file:
+    path: /s1-cluster/.ssh/pi_cluster_id_rsa.pub
+    mode: 0644
+
+# Version Update
+
+- name: Update version
+  import_tasks: ../update_version.yaml
+  vars:
+    version: '4.0.6'
