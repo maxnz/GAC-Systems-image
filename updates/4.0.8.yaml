@@ -1,0 +1,30 @@
+- name: Install mpi4py
+  become: yes
+  apt:
+    name:
+      - python3-mpi4py
+    update_cache: true
+
+- name: Install mpirun-auto-cluster.bash
+  become: yes
+  copy:
+    src: files/4.0.8/mpirun-auto-cluster.bash
+    dest: /usr/GACSystems/mpirun-auto-cluster.bash
+    owner: s1-cluster
+    group: s1-cluster
+    mode: 0755
+    
+- name: Redirect mpirun symlink
+  become: yes
+  file:
+    state: link
+    src: /usr/GACSystems/mpirun-auto-cluster.bash
+    path: /usr/bin/mpirun
+    mode: 0777
+
+# Version Update
+
+- name: Update version
+  import_tasks: ../update_version.yaml
+  vars:
+    version: '4.0.8'
