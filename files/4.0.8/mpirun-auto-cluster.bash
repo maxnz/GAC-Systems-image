@@ -183,4 +183,4 @@ fi
 ##  that starts with mpirun:
 ##  (/usr/bin/mpirun -> /etc/alternatives/mpirun -> /usr/bin/mpirun.mpich -> /usr/bin/mpiexec.hydra)
 ## We replaced the /usr/bin/mpirun symbolic link with a link to this script.
-/usr/bin/mpirun.mpich -H $HOSTNAMES $INTERFACES --map-by node $REST
+/usr/bin/mpirun.mpich -hosts $HOSTNAMES $INTERFACES --map-by node $REST
